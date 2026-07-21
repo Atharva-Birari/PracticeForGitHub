@@ -5,6 +5,7 @@ using namespace std;
 int PlayerInput;
     int enemyNumber = 0;
 int Damage;
+int something = 0;
 class Attackers
 {
     public:
