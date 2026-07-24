@@ -39,6 +39,7 @@ class Player : public Attackers
         Health = Health - Damage;
     }
 };
+
 class FirstBoss : public Attackers
 {
     public:
@@ -71,6 +72,27 @@ class FirstBoss : public Attackers
             cout<<"I give you a chance show your power\n";
         }
 };
+void PlayerAttacks(FirstBoss& BossOne)
+{
+    int NormalAttackNumber = 5 , HeavyAttackNumber = 2, ParryNumber = 2 , AttackInput;
+    cout<<"Enter 1 to Normal Attack \n Enter 2 to Parry \n Enter 3 to Heavy Attack";
+    cout<<endl;
+    cin>>AttackInput;
+    if(AttackInput == 2 && ParryNumber != 0 )
+    {
+        ParryNumber --; 
+    }
+    else if(AttackInput == 3 && HeavyAttackNumber != 0 )
+    {
+        BossOne.Health = BossOne.Health - 20;
+        HeavyAttackNumber--;
+    }
+    else 
+    {
+        BossOne.Health = BossOne.Health - 10;
+        NormalAttackNumber--;
+    }
+}
 void StartGame()
 {
     enemyNumber++;
@@ -100,27 +122,7 @@ void Interface()
         Instructions();
     }
 }
-void PlayerAttacks( int Health , bool parry , bool giantAttack)
-{
-    int NormalAttackNumber = 5 , HeavyAttackNumber = 2, ParryNumber = 2 , AttackInput;
-    cout<<"Enter 1 to Normal Attack \n Enter 2 to Parry \n Enter 3 to Heavy Attack";
-    cout<<endl;
-    cin>>AttackInput;
-    if(AttackInput == 2 && ParryNumber != 0 )
-    {
-        ParryNumber --; 
-    }
-    else if(AttackInput == 3 && HeavyAttackNumber != 0 )
-    {
-        Health = Health - 20; 
-        HeavyAttackNumber--;
-    }
-    else 
-    {
-        Health = Health - 10;
-        NormalAttackNumber--;
-    }
-}
+
 void combat(Player& player , FirstBoss& Attackers)
 {
     while(player.Health > 0 || Attackers.Health > 0)
@@ -162,7 +164,7 @@ void combat(Player& player , FirstBoss& Attackers)
         {
             Attackers.GiveChance();
         }
-        PlayerAttacks(100 , false , false);
+        PlayerAttacks(Attackers);
     }
 }
 int main()
