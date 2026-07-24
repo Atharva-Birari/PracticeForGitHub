@@ -32,6 +32,7 @@ class Attackers
 class Player : public Attackers
 {
     public :
+        bool PlayerParry = false;
         int NormalAttackNumber = 5 , HeavyAttackNumber = 2, ParryNumber = 2 , AttackInput;
     Player()
     {
@@ -56,11 +57,17 @@ class FirstBoss : public Attackers
         }
         void FirstAttack(Player& player)
         {
-            player.TakeDamage(10);
+            if(player.parry == false)
+            {
+                player.TakeDamage(10);
+            }
         }
         void SecondAttack(Player& player)
         {
-            player.TakeDamage(30);
+            if(player.parry == false)
+            {
+                player.TakeDamage(30);
+            }
         }
         void Heal(int HealingNumber)
         {
