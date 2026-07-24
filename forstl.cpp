@@ -26,6 +26,19 @@ class Attackers
         }
         
 };
+
+class Player : public Attackers
+{
+    public :
+    Player()
+    {
+        Health = 100;
+    }
+    void TakeDamage(int Damage)
+    {
+        Health = Health - Damage;
+    }
+};
 class FirstBoss : public Attackers
 {
     public:
@@ -57,18 +70,6 @@ class FirstBoss : public Attackers
         {
             cout<<"I give you a chance show your power\n";
         }
-};
-class Player : public Attackers
-{
-    public :
-    Player()
-    {
-        Health = 100;
-    }
-    void TakeDamage(int Damage)
-    {
-        Health = Health - Damage;
-    }
 };
 void StartGame()
 {
