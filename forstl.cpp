@@ -2,6 +2,7 @@
 #include<string>
 #include<vector>
 #include<random>
+#include<limits>
 using namespace std;
 int PlayerInput;
     int enemyNumber = 0;
@@ -9,7 +10,7 @@ int Damage;
 int something = 0;
 std::random_device rd;
 std::mt19937 gen(rd());
-
+string NameOfPlayer = "";
 int RandomGiver(int min , int max)
 {
     uniform_int_distribution<> dist(min, max);
@@ -95,6 +96,9 @@ void PlayerAttacks(FirstBoss& BossOne)
 }
 void StartGame()
 {
+    cout<<"enter a nice name for a player";
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    getline(cin, NameOfPlayer);
     enemyNumber++;
 }
 void Instructions()
@@ -125,7 +129,8 @@ void Interface()
 
 void combat(Player& player , FirstBoss& Attackers)
 {
-    while(player.Health > 0 || Attackers.Health > 0)
+    
+    while(player.Health > 0 && Attackers.Health > 0)
     {
         int i = 0;
         int RandomAttackNumber;
@@ -165,6 +170,14 @@ void combat(Player& player , FirstBoss& Attackers)
             Attackers.GiveChance();
         }
         PlayerAttacks(Attackers);
+    }
+    if(player.Health <= 0)
+    {
+         cout<<"Shuman Shunshine : Hey!I defeated you Next Time Come Prepared";
+    }
+    else if(Attackers.Health <= 0)
+    {
+        cout<<NameOfPlayer<<" : Better luck next time";
     }
 }
 int main()
