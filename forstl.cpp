@@ -32,8 +32,8 @@ class Attackers
 class Player : public Attackers
 {
     public :
-        bool PlayerParry = false;
-        int NormalAttackNumber = 5 , HeavyAttackNumber = 2, ParryNumber = 2 , AttackInput;
+        bool PlayerParry = false, fire = false;
+        int NormalAttackNumber = 5 , HeavyAttackNumber = 2, ParryNumber = 2 , AttackInput, fireTurns = 0;
     Player()
     {
         Health = 100;
@@ -85,6 +85,20 @@ class FirstBoss : public Attackers
 };
 void PlayerAttacks(FirstBoss& BossOne , Player& Player)
 {
+    if(Player.fire)
+{
+    cout << "The fire burns you for 5 damage!\n";
+
+    Player.TakeDamage(5);
+
+    Player.fireTurns--;
+
+    if(Player.fireTurns == 0)
+    {
+        Player.fire = false;
+        cout << "The flames have gone out.\n";
+    }
+}
     int AttackInput;
     cout<<"Enter 1 to Normal Attack \n Enter 2 to Parry \n Enter 3 to Heavy Attack";
     cout<<endl;
@@ -198,8 +212,29 @@ void combat(Player& player , FirstBoss& Attackers)
 class SecondBoss : public FirstBoss
 {
     public:
-       
+       void fireAttack(Player& player)
+       {
+            cout<<"You have been set on fire\n";
+            player.fire = true;
+            player.fireTurns = 3;
+       }
 };
+void combat2(Player& player , SecondBoss& secondBoss)
+{
+    while(player.Health <= 0 || secondBoss.Health <= 0)
+    {
+        secondBoss.parry = false;
+        int i = 0;
+        int RandomAttackNumber;
+        cout<<"Player HP : "<<player.Health;
+        cout<<endl;
+        cout<<"Enemy HP : "<<secondBoss.Health;
+        cout<<endl;
+        cout<<"This is the Shuman Shunshine I'm going to kill you \n";
+        RandomAttackNumber = RandomGiver(1 , 6);
+        
+    }
+}
 int main()
 {
     
