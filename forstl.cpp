@@ -37,6 +37,26 @@ class FirstBoss : public Attackers
         {
             Health = Health - Damage;
         }
+        void FirstAttack(Player& player)
+        {
+            player.TakeDamage(10);
+        }
+        void SecondAttack(Player& player)
+        {
+            player.TakeDamage(30);
+        }
+        void Heal(int HealingNumber)
+        {
+            Health = Health + HealingNumber;
+        }
+        void Parry()
+        {
+            cout<<"I've turned on shield I will parry now\n";
+        }
+        void GiveChance()
+        {
+            cout<<"I give you a chance show your power\n";
+        }
 };
 class Player : public Attackers
 {
@@ -100,16 +120,48 @@ void PlayerAttacks( int Health , bool parry , bool giantAttack)
         NormalAttackNumber--;
     }
 }
-void combat(Player& player , Attackers& Attackers)
+void combat(Player& player , FirstBoss& Attackers)
 {
-    while(player.Health > 0 && Attackers.Health > 0)
+    while(player.Health > 0 || Attackers.Health > 0)
     {
+        int i = 0;
+        int RandomAttackNumber;
         cout<<"Player HP : "<<player.Health;
         cout<<endl;
         cout<<"Enemy HP : "<<Attackers.Health;
         cout<<endl;
-
-        
+        cout<<"This is the Shuman Shunshine I'm going to kill you \n";
+        if(i == 0)
+        {
+             RandomAttackNumber = RandomGiver(1 , 4);
+        }
+        else
+        {
+            RandomAttackNumber = RandomGiver(1 , 5);
+        }
+        if(RandomAttackNumber == 1)
+        {
+            cout<<"I give you a chance I make a light attack\n";
+            Attackers.FirstAttack(player);
+        }
+        else if(RandomAttackNumber == 2)
+        {
+            cout<<"I make a heavy Attack\n";
+            Attackers.SecondAttack(player);
+        }
+        else if(RandomAttackNumber == 5)
+        {
+            Attackers.Heal(10);
+        }
+        else if(RandomAttackNumber == 3)
+        {
+            Attackers.Parry();
+        }
+        else if(RandomAttackNumber == 4)
+        {
+            Attackers.GiveChance();
+        }
+        PlayerAttacks(100 , false , false);
     }
 }
 int main()
@@ -121,6 +173,7 @@ int main()
     {
         FirstBoss Enemy1;
         Enemy1.Set_attacker(5 , 50 , 8);
+        combat(Player , Enemy1);
     }
 }
 
