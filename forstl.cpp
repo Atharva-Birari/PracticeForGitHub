@@ -96,7 +96,7 @@ void PlayerAttacks(FirstBoss& BossOne)
 }
 void StartGame()
 {
-    cout<<"enter a nice name for a player";
+    cout<<"enter a nice name for a player : ";
     cin.ignore(numeric_limits<streamsize>::max(), '\n');
     getline(cin, NameOfPlayer);
     enemyNumber++;
@@ -180,6 +180,10 @@ void combat(Player& player , FirstBoss& Attackers)
         cout<<NameOfPlayer<<" : Better luck next time";
     }
 }
+class SecondBoss : public Attackers
+{
+    
+};
 int main()
 {
     
@@ -190,6 +194,10 @@ int main()
         FirstBoss Enemy1;
         Enemy1.Set_attacker(5 , 100 , 8);
         combat(Player , Enemy1);
+    }
+    if(enemyNumber == 2)
+    {
+
     }
 }
 
