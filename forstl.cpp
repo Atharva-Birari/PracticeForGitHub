@@ -188,7 +188,7 @@ int main()
     if(enemyNumber == 1)
     {
         FirstBoss Enemy1;
-        Enemy1.Set_attacker(5 , 50 , 8);
+        Enemy1.Set_attacker(5 , 100 , 8);
         combat(Player , Enemy1);
     }
 }
