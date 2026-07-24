@@ -20,6 +20,7 @@ class Attackers
 {
     public:
         int Health , DamagerNumber , No_attacks;
+        bool parry = false;
         void Set_attacker(int attacker , int Health , int DamagePerAttck)
         {
             this->Health = Health;
@@ -31,6 +32,7 @@ class Attackers
 class Player : public Attackers
 {
     public :
+        int NormalAttackNumber = 5 , HeavyAttackNumber = 2, ParryNumber = 2 , AttackInput;
     Player()
     {
         Health = 100;
@@ -67,31 +69,36 @@ class FirstBoss : public Attackers
         void Parry()
         {
             cout<<"I've turned on shield I will parry now\n";
+            parry = true;
         }
         void GiveChance()
         {
             cout<<"I give you a chance show your power\n";
         }
 };
-void PlayerAttacks(FirstBoss& BossOne)
+void PlayerAttacks(FirstBoss& BossOne , Player& Player)
 {
-    int NormalAttackNumber = 5 , HeavyAttackNumber = 2, ParryNumber = 2 , AttackInput;
+    int AttackInput;
     cout<<"Enter 1 to Normal Attack \n Enter 2 to Parry \n Enter 3 to Heavy Attack";
     cout<<endl;
     cin>>AttackInput;
-    if(AttackInput == 2 && ParryNumber != 0 )
+    cout<<endl;
+    cout<<"You Have : "<<Player.ParryNumber<<"Parries left\n";
+    cout<<"You Have : "<<Player.HeavyAttackNumber<<"Heavy Attacks Left\n";
+    cout<<"You Have : "<<Player.NormalAttackNumber<<"Normal Attacks Left\n";
+    if(AttackInput == 2 && Player.ParryNumber != 0 )
     {
-        ParryNumber --; 
+        Player.ParryNumber --; 
     }
-    else if(AttackInput == 3 && HeavyAttackNumber != 0 )
+    else if(AttackInput == 3 && Player.HeavyAttackNumber != 0 && BossOne.parry == false)
     {
         BossOne.Health = BossOne.Health - 20;
-        HeavyAttackNumber--;
+        Player.HeavyAttackNumber--;
     }
-    else 
+    else if(BossOne.parry == false)
     {
         BossOne.Health = BossOne.Health - 10;
-        NormalAttackNumber--;
+        Player.NormalAttackNumber--;
     }
 }
 void StartGame()
@@ -132,6 +139,7 @@ void combat(Player& player , FirstBoss& Attackers)
     
     while(player.Health > 0 && Attackers.Health > 0)
     {
+        Attackers.parry = false;
         int i = 0;
         int RandomAttackNumber;
         cout<<"Player HP : "<<player.Health;
@@ -169,20 +177,21 @@ void combat(Player& player , FirstBoss& Attackers)
         {
             Attackers.GiveChance();
         }
-        PlayerAttacks(Attackers);
+        PlayerAttacks(Attackers , player);
     }
     if(player.Health <= 0)
     {
-         cout<<"Shuman Shunshine : Hey!I defeated you Next Time Come Prepared";
+         cout<<"Shuman Shunshine : Hey! I defeated you Next Time Come Prepared";
     }
     else if(Attackers.Health <= 0)
     {
         cout<<NameOfPlayer<<" : Better luck next time";
     }
 }
-class SecondBoss : public Attackers
+class SecondBoss : public FirstBoss
 {
-    
+    public:
+       
 };
 int main()
 {
