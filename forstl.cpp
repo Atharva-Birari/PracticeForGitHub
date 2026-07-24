@@ -1,11 +1,20 @@
 #include<iostream>
 #include<string>
 #include<vector>
+#include<random>
 using namespace std;
 int PlayerInput;
     int enemyNumber = 0;
 int Damage;
 int something = 0;
+std::random_device rd;
+std::mt19937 gen(rd());
+
+int RandomGiver(int min , int max)
+{
+    uniform_int_distribution<> dist(min, max);
+    return dist(gen);
+}
 class Attackers
 {
     public:
@@ -70,20 +79,6 @@ void Interface()
         Instructions();
     }
 }
-
-int main()
-{
-    
-    Interface();
-    Player Player;
-    if(enemyNumber == 1)
-    {
-        FirstBoss Enemy1;
-        Enemy1.Set_attacker(5 , 50 , 8);
-    }
-}
-
-
 void PlayerAttacks( int Health , bool parry , bool giantAttack)
 {
     int NormalAttackNumber = 5 , HeavyAttackNumber = 2, ParryNumber = 2 , AttackInput;
@@ -105,3 +100,28 @@ void PlayerAttacks( int Health , bool parry , bool giantAttack)
         NormalAttackNumber--;
     }
 }
+void combat(Player& player , Attackers& Attackers)
+{
+    while(player.Health > 0 && Attackers.Health > 0)
+    {
+        cout<<"Player HP : "<<player.Health;
+        cout<<endl;
+        cout<<"Enemy HP : "<<Attackers.Health;
+        cout<<endl;
+
+        
+    }
+}
+int main()
+{
+    
+    Interface();
+    Player Player;
+    if(enemyNumber == 1)
+    {
+        FirstBoss Enemy1;
+        Enemy1.Set_attacker(5 , 50 , 8);
+    }
+}
+
+
