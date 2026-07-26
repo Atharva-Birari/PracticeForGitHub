@@ -44,6 +44,7 @@ int main()
     if(Input == 1)
     {
         cout<<"enter your Username";
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
         getline(cin , name);
     }
     else if(Input == 2)
