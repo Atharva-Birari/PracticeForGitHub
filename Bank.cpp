@@ -1,5 +1,6 @@
 #include<iostream>
 #include<string>
+#include<limits>
 using namespace std;
 class Customer
 {
@@ -27,8 +28,32 @@ class NewCustomer : public Customer
             cout<<"enter the password";
             cin>>password;
         }
+        void ShowDetails()
+        {
+            cout<<"Username : "<<name;
+            cout<<endl;
+            cout<<"Your Account number : "<<AccountNumber;
+        }
 };
 int main()
 {
+    string name , password;
+    int Input;
+    cout<<"Enter 1 if you are old customer enter 2 if you are new customer";
+    cin>>Input;
+    if(Input == 1)
+    {
+        cout<<"enter your Username";
+        getline(cin , name);
+    }
+    else if(Input == 2)
+    {
+        cout<<"Enter the Username : ";
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        getline(cin , name);
+        cout<<"enter the password : ";
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        getline(cin , password);
 
+    }
 }
