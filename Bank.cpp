@@ -2,6 +2,7 @@
 #include<string>
 #include<limits>
 #include<vector>
+#include<fstream>
 using namespace std;
 class Customer
 {
@@ -48,6 +49,7 @@ class MinorDetails
 };
 int main()
 {
+    ofstream nameAndpass ("nameAndpass.txt");
     vector<MinorDetails> Customers;
     string name , password;
     int Input;
@@ -65,9 +67,16 @@ int main()
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
         getline(cin , name);
         cout<<"enter the password : ";
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        // cin.ignore(numeric_limits<streamsize>::max(), '\n');
         getline(cin , password);
         MinorDetails FirstCustomer(name , password);
         Customers.push_back(FirstCustomer);
+        cout<<"Account successfully created press 1 to login";
+    }
+    for(int i  = 0 ; i < Customers.size() ; i++)
+    {
+        nameAndpass<<Customers[i].Username;
+        nameAndpass<<endl;
+        nameAndpass<<Customers[i].Password;
     }
 }
