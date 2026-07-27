@@ -47,11 +47,44 @@ class MinorDetails
             this->Password = Password;
         }
 };
+void login()
+{
+    string name;
+    string password;
+    cout<<"Enter the Username : ";
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    getline(cin , name);
+    cout<<"enter the password : ";
+    getline(cin , password);
+    
+}
 int main()
 {
-    ofstream nameAndpass ("nameAndpass.txt");
+    ifstream nameAndpass ("nameAndpass.txt");
     vector<MinorDetails> Customers;
     string name , password;
+    while(getline(nameAndpass, name))
+    {
+        if(!getline(nameAndpass , password))
+        {
+            cout<<"Donot dare you lost it ";
+            break;
+        }
+        MinorDetails NewDetails(name , password);
+        Customers.push_back(NewDetails);
+    }
+    
+    ofstream SomeName("nameAndpass.txt");
+    cout<<endl;
+    cout<<Customers.size();
+    for(int i  = 0 ; i < Customers.size() ; i++)
+    {
+        cout<<endl;
+        cout<<Customers[i].Username;
+        cout<<endl;
+        cout<<Customers[i].Password;
+        cout<<endl;
+    }
     int Input;
     cout<<"Enter 1 if you are old customer enter 2 if you are new customer";
     cin>>Input;
@@ -75,8 +108,9 @@ int main()
     }
     for(int i  = 0 ; i < Customers.size() ; i++)
     {
-        nameAndpass<<Customers[i].Username;
-        nameAndpass<<endl;
-        nameAndpass<<Customers[i].Password;
+        SomeName<<Customers[i].Username;
+        SomeName<<endl;
+        SomeName<<Customers[i].Password;
+        SomeName<<endl;
     }
 }
