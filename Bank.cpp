@@ -47,16 +47,30 @@ class MinorDetails
             this->Password = Password;
         }
 };
-void login()
+void login(vector<MinorDetails> Customers)
 {
     string name;
     string password;
+    bool Found;
     cout<<"Enter the Username : ";
     cin.ignore(numeric_limits<streamsize>::max(), '\n');
     getline(cin , name);
     cout<<"enter the password : ";
     getline(cin , password);
+    for(int i = 0 ; i < Customers.size() ; i++)
+    {
+        if(name == Customers[i].Username && password == Customers[i].Password)
+        {
+            cout<<"login Successful";
+            Found = true;
+            break;
+        }
+    }
     
+    if(!Found)
+    {
+        cout<<"Invalid Credentials";
+    }
 }
 int main()
 {
@@ -90,9 +104,7 @@ int main()
     cin>>Input;
     if(Input == 1)
     {
-        cout<<"enter your Username";
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
-        getline(cin , name);
+        login(Customers);
     }
     else if(Input == 2)
     {
