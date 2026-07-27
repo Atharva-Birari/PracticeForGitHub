@@ -49,15 +49,48 @@ class MinorDetails
             this->BankBalance = BankBalance;
         }
 };
-void operations()
+void Deposite(int BankBalance)
 {
-    
+    int amounr;
+    cout<<"enter the amount you want to deposite";
+    cin>>amounr;
+    BankBalance = BankBalance + amounr;   
+}
+void operations(int i , const vector<MinorDetails>& Customers)
+{
+    cout<<"what do you want to do";
+    cout<<endl;
+    cout<<"enter 1 to deposit amount";
+    cout<<endl;
+    cout<<"enter 2 to withdraw";
+    cout<<endl;
+    cout<<"enter 3 to check Balance";
+    cout<<endl;
+    cout<<"enter 4 to calaulate income tax";
+    int Inputnumber;
+    cin>>Inputnumber;
+    if(Inputnumber == 1)
+    {
+        Deposite(Customers[i].BankBalance);
+    }
+    else if(Inputnumber == 2)
+    {
+
+    }
+    else if(Inputnumber == 3)
+    {
+
+    }
+    else if(Inputnumber == 4)
+    {
+
+    }
 }
 void login(const vector<MinorDetails>& Customers)
 {
     string name;
     string password;
-    bool Found;
+    bool Found = false;
     cout<<"Enter the Username : ";
     cin.ignore(numeric_limits<streamsize>::max(), '\n');
     getline(cin , name);
@@ -68,6 +101,7 @@ void login(const vector<MinorDetails>& Customers)
         if(name == Customers[i].Username && password == Customers[i].Password)
         {
             cout<<"login Successful";
+            operations(i , Customers);
             Found = true;
             break;
         }
@@ -138,5 +172,11 @@ int main()
         SomeName<<endl;
         SomeName<<Customers[i].BankBalance;
         SomeName<<endl;
+    }
+    int NewInput;
+    cin>>NewInput;
+    if(NewInput == 1)
+    {
+        login(Customers);
     }
 }
