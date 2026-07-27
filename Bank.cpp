@@ -1,6 +1,7 @@
 #include<iostream>
 #include<string>
 #include<limits>
+#include<vector>
 using namespace std;
 class Customer
 {
@@ -35,8 +36,19 @@ class NewCustomer : public Customer
             cout<<"Your Account number : "<<AccountNumber;
         }
 };
+class MinorDetails
+{
+    public:
+        string Username , Password;
+        MinorDetails(string Username , string Password)
+        {
+            this->Username = Username;
+            this->Password = Password;
+        }
+};
 int main()
 {
+    vector<MinorDetails> Customers;
     string name , password;
     int Input;
     cout<<"Enter 1 if you are old customer enter 2 if you are new customer";
@@ -55,6 +67,7 @@ int main()
         cout<<"enter the password : ";
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
         getline(cin , password);
-
+        MinorDetails FirstCustomer(name , password);
+        Customers.push_back(FirstCustomer);
     }
 }
