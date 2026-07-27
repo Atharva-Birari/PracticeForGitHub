@@ -41,13 +41,19 @@ class MinorDetails
 {
     public:
         string Username , Password;
-        MinorDetails(string Username , string Password)
+        int BankBalance;
+        MinorDetails(string Username , string Password, int BankBalance)
         {
             this->Username = Username;
             this->Password = Password;
+            this->BankBalance = BankBalance;
         }
 };
-void login(vector<MinorDetails> Customers)
+void operations()
+{
+    
+}
+void login(const vector<MinorDetails>& Customers)
 {
     string name;
     string password;
@@ -72,8 +78,10 @@ void login(vector<MinorDetails> Customers)
         cout<<"Invalid Credentials";
     }
 }
+
 int main()
 {
+    int BankBalance;
     ifstream nameAndpass ("nameAndpass.txt");
     vector<MinorDetails> Customers;
     string name , password;
@@ -84,7 +92,9 @@ int main()
             cout<<"Donot dare you lost it ";
             break;
         }
-        MinorDetails NewDetails(name , password);
+        nameAndpass>>BankBalance;
+        nameAndpass.ignore(numeric_limits<streamsize>::max(), '\n');
+        MinorDetails NewDetails(name , password , BankBalance);
         Customers.push_back(NewDetails);
     }
     
@@ -114,7 +124,9 @@ int main()
         cout<<"enter the password : ";
         // cin.ignore(numeric_limits<streamsize>::max(), '\n');
         getline(cin , password);
-        MinorDetails FirstCustomer(name , password);
+        cout<<"enter The Initaial Deposti amount";
+        cin>>BankBalance;
+        MinorDetails FirstCustomer(name , password , BankBalance);
         Customers.push_back(FirstCustomer);
         cout<<"Account successfully created press 1 to login";
     }
@@ -123,6 +135,8 @@ int main()
         SomeName<<Customers[i].Username;
         SomeName<<endl;
         SomeName<<Customers[i].Password;
+        SomeName<<endl;
+        SomeName<<Customers[i].BankBalance;
         SomeName<<endl;
     }
 }
