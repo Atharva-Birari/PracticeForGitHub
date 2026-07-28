@@ -56,6 +56,24 @@ void Deposite(int BankBalance)
     cin>>amounr;
     BankBalance = BankBalance + amounr;   
 }
+void WithDraw(int BankBalance)
+{
+    int Amount;
+    cout<<"Enter the amount : ";
+    cin>>Amount;
+    if(BankBalance < Amount)
+    {
+        cout<<"you don't have sufficient Balance";
+    }
+    else 
+    {
+        BankBalance = BankBalance - Amount;
+    }
+}
+void CheckBalance(int BankBalance)
+{
+    cout<<"your Bank Blance is : "<<BankBalance;
+}
 void operations(int i , const vector<MinorDetails>& Customers)
 {
     cout<<"what do you want to do";
@@ -75,7 +93,7 @@ void operations(int i , const vector<MinorDetails>& Customers)
     }
     else if(Inputnumber == 2)
     {
-
+        WithDraw(Customers[i].BankBalance);
     }
     else if(Inputnumber == 3)
     {
