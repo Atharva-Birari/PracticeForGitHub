@@ -3,7 +3,16 @@
 #include<limits>
 #include<vector>
 #include<fstream>
+#include<random>
 using namespace std;
+std::random_device rd;
+std::mt19937 gen(rd());
+string NameOfPlayer = "";
+int RandomGiver(int min , int max)
+{
+    uniform_int_distribution<> dist(min, max);
+    return dist(gen);
+}
 class Customer
 {
     public:
@@ -41,12 +50,13 @@ class MinorDetails
 {
     public:
         string Username , Password;
-        int BankBalance;
-        MinorDetails(string Username , string Password, int BankBalance)
+        int BankBalance, AccountNumber;
+        MinorDetails(string Username , string Password, int BankBalance, int AccountNumber)
         {
             this->Username = Username;
             this->Password = Password;
             this->BankBalance = BankBalance;
+            this->AccountNumber = AccountNumber;
         }
 };
 void Deposite(int& BankBalance)
@@ -126,10 +136,34 @@ void login(vector<MinorDetails>& Customers)
         cout<<"Invalid Credentials";
     }
 }
+int CheckNumber(vector<MinorDetails>& Customers)
+{
+    int AccountNumber;
+    AccountNumber = RandomGiver(100000 , 999999);
+    while(true)
+    {
+        int number = RandomGiver(100000,999999);
 
+        bool exists = false;
+
+        for(int i = 0 ; i < Customers.size() ; i++)
+        {
+            if(number == Customers[i].AccountNumber)
+            {
+                exists = true;
+                break;
+            }
+        }
+
+        if(!exists)
+            return number;
+    }
+    
+}
 int main()
 {
     int BankBalance;
+    int AccountNumber;
     ifstream nameAndpass ("nameAndpass.txt");
     vector<MinorDetails> Customers;
     string name , password;
@@ -142,10 +176,12 @@ int main()
         }
         nameAndpass>>BankBalance;
         nameAndpass.ignore(numeric_limits<streamsize>::max(), '\n');
-        MinorDetails NewDetails(name , password , BankBalance);
+        nameAndpass>>AccountNumber;
+        nameAndpass.ignore(numeric_limits<streamsize>::max(), '\n');
+        MinorDetails NewDetails(name , password , BankBalance , AccountNumber);
         Customers.push_back(NewDetails);
     }
-    
+    nameAndpass.close();
     ofstream SomeName("nameAndpass.txt");
     cout<<endl;
     cout<<Customers.size();
@@ -174,7 +210,8 @@ int main()
         getline(cin , password);
         cout<<"enter The Initaial Deposti amount";
         cin>>BankBalance;
-        MinorDetails FirstCustomer(name , password , BankBalance);
+        AccountNumber = CheckNumber(Customers);
+        MinorDetails FirstCustomer(name , password , BankBalance, AccountNumber);
         Customers.push_back(FirstCustomer);
         cout<<"Account successfully created press 1 to login";
     }
@@ -185,6 +222,8 @@ int main()
         SomeName<<Customers[i].Password;
         SomeName<<endl;
         SomeName<<Customers[i].BankBalance;
+        SomeName<<endl;
+        SomeName<<Customers[i].AccountNumber;
         SomeName<<endl;
     }
     int NewInput;
