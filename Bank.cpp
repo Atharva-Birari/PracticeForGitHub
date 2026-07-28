@@ -49,14 +49,14 @@ class MinorDetails
             this->BankBalance = BankBalance;
         }
 };
-void Deposite(int BankBalance)
+void Deposite(int& BankBalance)
 {
     int amounr;
     cout<<"enter the amount you want to deposite";
     cin>>amounr;
     BankBalance = BankBalance + amounr;   
 }
-void WithDraw(int BankBalance)
+void WithDraw(int& BankBalance)
 {
     int Amount;
     cout<<"Enter the amount : ";
@@ -74,7 +74,7 @@ void CheckBalance(int BankBalance)
 {
     cout<<"your Bank Blance is : "<<BankBalance;
 }
-void operations(int i , const vector<MinorDetails>& Customers)
+void operations(int i , vector<MinorDetails>& Customers)
 {
     cout<<"what do you want to do";
     cout<<endl;
@@ -99,12 +99,8 @@ void operations(int i , const vector<MinorDetails>& Customers)
     {
         CheckBalance(Customers[i].BankBalance);
     }
-    else if(Inputnumber == 4)
-    {
-        cout<<"upcomming feature";
-    }
 }
-void login(const vector<MinorDetails>& Customers)
+void login(vector<MinorDetails>& Customers)
 {
     string name;
     string password;
