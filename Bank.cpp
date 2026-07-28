@@ -97,11 +97,11 @@ void operations(int i , const vector<MinorDetails>& Customers)
     }
     else if(Inputnumber == 3)
     {
-
+        CheckBalance(Customers[i].BankBalance);
     }
     else if(Inputnumber == 4)
     {
-
+        cout<<"upcomming feature";
     }
 }
 void login(const vector<MinorDetails>& Customers)
