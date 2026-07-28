@@ -84,6 +84,32 @@ void CheckBalance(int BankBalance)
 {
     cout<<"your Bank Blance is : "<<BankBalance;
 }
+void Transfer(vector<MinorDetails>& Customers , int i)
+{
+    int AcNumber, Amount;
+    cout<<"enter the acount number of person you want to send money to : ";
+    cin>>AcNumber;
+    cout<<endl;
+    cout<<"enter the Amount That you want to transfer : ";
+    cin>>Amount;
+    if(Customers[i].AccountNumber == AcNumber)
+    {
+        cout<<"sending money to yourself !!! sure !";
+    }
+    Customers[i].BankBalance -= Amount;
+    if(Customers[i].BankBalance < Amount)
+    {
+        for(int i = 0 ; i < Customers.size() ; i++)
+        {
+            if(Customers[i].AccountNumber == AcNumber)
+            {
+                Customers[i].BankBalance += Amount;
+                break;
+            }
+        }
+    }
+
+}
 void operations(int i , vector<MinorDetails>& Customers)
 {
     cout<<"what do you want to do";
@@ -94,7 +120,7 @@ void operations(int i , vector<MinorDetails>& Customers)
     cout<<endl;
     cout<<"enter 3 to check Balance";
     cout<<endl;
-    cout<<"enter 4 to calaulate income tax";
+    cout<<"enter 4 to Transfer";
     int Inputnumber;
     cin>>Inputnumber;
     if(Inputnumber == 1)
@@ -108,6 +134,10 @@ void operations(int i , vector<MinorDetails>& Customers)
     else if(Inputnumber == 3)
     {
         CheckBalance(Customers[i].BankBalance);
+    }
+    else if(Inputnumber == 4)
+    {
+        Transfer(Customers , i);
     }
 }
 void login(vector<MinorDetails>& Customers)
@@ -130,7 +160,6 @@ void login(vector<MinorDetails>& Customers)
             break;
         }
     }
-    
     if(!Found)
     {
         cout<<"Invalid Credentials";
@@ -160,6 +189,7 @@ int CheckNumber(vector<MinorDetails>& Customers)
     }
     
 }
+
 int main()
 {
     int BankBalance;
