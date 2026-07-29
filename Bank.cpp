@@ -49,14 +49,15 @@ class NewCustomer : public Customer
 class MinorDetails
 {
     public:
-        string Username , Password;
+        string Username , Password, Email;
         int BankBalance, AccountNumber;
-        MinorDetails(string Username , string Password, int BankBalance, int AccountNumber)
+        MinorDetails(string Username , string Password, int BankBalance, int AccountNumber, string Email)
         {
             this->Username = Username;
             this->Password = Password;
             this->BankBalance = BankBalance;
             this->AccountNumber = AccountNumber;
+            this->Email = Email;
         }
 };
 void Deposite(int& BankBalance)
@@ -83,6 +84,10 @@ void WithDraw(int& BankBalance)
 void CheckBalance(int BankBalance)
 {
     cout<<"your Bank Blance is : "<<BankBalance;
+}
+void checkAccountNumber(int AccountNumber)
+{
+    cout<<"your Account Number is : "<<AccountNumber;
 }
 void Transfer(vector<MinorDetails>& Customers , int i)
 {
@@ -121,6 +126,8 @@ void operations(int i , vector<MinorDetails>& Customers)
     cout<<"enter 3 to check Balance";
     cout<<endl;
     cout<<"enter 4 to Transfer";
+    cout<<endl;
+    cout<<"Enter 5 to check account Number : ";
     int Inputnumber;
     cin>>Inputnumber;
     if(Inputnumber == 1)
@@ -138,6 +145,10 @@ void operations(int i , vector<MinorDetails>& Customers)
     else if(Inputnumber == 4)
     {
         Transfer(Customers , i);
+    }
+    else if(Inputnumber == 5)
+    {
+        checkAccountNumber(Customers[i].AccountNumber);
     }
 }
 void login(vector<MinorDetails>& Customers)
@@ -196,7 +207,7 @@ int main()
     int AccountNumber;
     ifstream nameAndpass ("nameAndpass.txt");
     vector<MinorDetails> Customers;
-    string name , password;
+    string name , password, Email;
     while(getline(nameAndpass, name))
     {
         if(!getline(nameAndpass , password))
@@ -204,11 +215,11 @@ int main()
             cout<<"Donot dare you lost it ";
             break;
         }
+        getline(nameAndpass, Email);
         nameAndpass>>BankBalance;
         nameAndpass.ignore(numeric_limits<streamsize>::max(), '\n');
         nameAndpass>>AccountNumber;
-        nameAndpass.ignore(numeric_limits<streamsize>::max(), '\n');
-        MinorDetails NewDetails(name , password , BankBalance , AccountNumber);
+        MinorDetails NewDetails(name , password , BankBalance , AccountNumber, Email);
         Customers.push_back(NewDetails);
     }
     nameAndpass.close();
@@ -240,8 +251,11 @@ int main()
         getline(cin , password);
         cout<<"enter The Initaial Deposti amount";
         cin>>BankBalance;
+        cout<<"enter you Email adress : ";
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        getline(cin , Email);
         AccountNumber = CheckNumber(Customers);
-        MinorDetails FirstCustomer(name , password , BankBalance, AccountNumber);
+        MinorDetails FirstCustomer(name , password , BankBalance, AccountNumber, Email);
         Customers.push_back(FirstCustomer);
         cout<<"Account successfully created press 1 to login";
     }
@@ -254,6 +268,8 @@ int main()
         SomeName<<Customers[i].BankBalance;
         SomeName<<endl;
         SomeName<<Customers[i].AccountNumber;
+        SomeName<<endl;
+        SomeName<<Customers[i].Email;
         SomeName<<endl;
     }
     int NewInput;
