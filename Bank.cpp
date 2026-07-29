@@ -60,6 +60,18 @@ class MinorDetails
             this->Email = Email;
         }
 };
+class History
+{
+    public: 
+        int AccountNumber, R_AccountNumber, Amount;
+        string Sent = "Sent", Recieved = "Recieved";
+        History(int AccountNumber , int R_AccountNumber, int Amount)
+        {
+            this->AccountNumber = AccountNumber;
+            this->R_AccountNumber = R_AccountNumber;
+            this->Amount;
+        }
+};
 void Deposite(int& BankBalance)
 {
     int amounr;
@@ -202,7 +214,11 @@ int CheckNumber(vector<MinorDetails>& Customers)
 }
 
 int main()
-{
+{ //class -> variables store karega for transaction histroy eight ?? 
+    // and then we make a vector of that history class
+    //and then I will just put the vector again in the file 
+    // will it work ?? well it has to !!
+    vector<History> History;
     int BankBalance;
     int AccountNumber;
     ifstream nameAndpass ("nameAndpass.txt");
@@ -221,6 +237,13 @@ int main()
         nameAndpass>>AccountNumber;
         MinorDetails NewDetails(name , password , BankBalance , AccountNumber, Email);
         Customers.push_back(NewDetails);
+    }
+    for(int i = 0 ; i < Customers.size() ; i++)
+    {
+        string fileName = to_string(Customers[i].AccountNumber) + ".txt";
+        string variableNem = to_string(i);
+        ifstream HistoryC(fileName);
+        int AccountNumber;
     }
     nameAndpass.close();
     ofstream SomeName("nameAndpass.txt");
@@ -258,6 +281,8 @@ int main()
         MinorDetails FirstCustomer(name , password , BankBalance, AccountNumber, Email);
         Customers.push_back(FirstCustomer);
         cout<<"Account successfully created press 1 to login";
+        string ModedUsername = name + ".txt";
+        ofstream AccountNumber_History(ModedUsername);
     }
     for(int i  = 0 ; i < Customers.size() ; i++)
     {
