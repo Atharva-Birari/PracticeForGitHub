@@ -231,10 +231,11 @@ int main()
             cout<<"Donot dare you lost it ";
             break;
         }
-        getline(nameAndpass, Email);
         nameAndpass>>BankBalance;
         nameAndpass.ignore(numeric_limits<streamsize>::max(), '\n');
         nameAndpass>>AccountNumber;
+        nameAndpass.ignore(numeric_limits<streamsize>::max(), '\n');
+        getline(nameAndpass, Email);
         MinorDetails NewDetails(name , password , BankBalance , AccountNumber, Email);
         Customers.push_back(NewDetails);
     }
@@ -242,8 +243,8 @@ int main()
     {
         string fileName = to_string(Customers[i].AccountNumber) + ".txt";
         string variableNem = to_string(i);
-        ifstream HistoryC(fileName);
-        int AccountNumber;
+        string filename = to_string(AccountNumber) + ".txt";
+        ofstream HistoryFile(filename);
     }
     nameAndpass.close();
     ofstream SomeName("nameAndpass.txt");
