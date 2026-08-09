@@ -118,6 +118,7 @@ int LinearSearch(vector<int> nums , int target)
 }
 int main()
 {//2) Same approach 
+    //All the best : Maje karenge kal
     int arr[] = {1 ,2 ,3 , 4, 5, 6, 7, 8 ,9};
     vector<int> nums = {1 ,2 ,3 ,4 ,5 ,6};
     int target;
