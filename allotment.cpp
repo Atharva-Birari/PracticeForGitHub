@@ -116,7 +116,7 @@ void allotment(map<int , student>& student , map<string , colleges>& MainCollege
             if(NewCOllege.cut_off < student[Count].Percentile)
             {
                 cout<<"student : "<<student[Count].name<<"Got "<<NewCOllege.name;
-                break;
+                Count--;
             }
         }
         else
