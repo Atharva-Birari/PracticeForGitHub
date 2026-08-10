@@ -6,18 +6,21 @@
 #include<unordered_set>
 #include<set>
 #include<fstream>
+#include<limits>
 using namespace std;
 class colleges
 {
     public:
+    string name;
     double cut_off;
     int collegeNum , NumberOfBranches;
     vector<string> Branches;
-    colleges(double cut_off , int collegeNum , int NumberOfBranches)
+    colleges(double cut_off , int collegeNum , int NumberOfBranches , string name)
     {
         this -> cut_off = cut_off;
         this -> collegeNum = collegeNum;
         this -> NumberOfBranches;
+        this -> name = name;
     }
 };
 class student
@@ -45,20 +48,43 @@ void storeFromFile(map<int, student>& studentsData)
 {
     ifstream list("list.txt");
     string name;
-    getline(list , name);
     int Marks;
-    list >> Marks;
-    student newStudent(Marks , name);
-    studentsData[Marks] = newStudent;
+    list.ignore(numeric_limits<streamsize>::max(), '\n');;
+    while(getline(list , name))
+    {
+        getline(list , name);
+        list >> Marks;
+        student newStudent(Marks , name);
+        studentsData[Marks] = newStudent;
+    }
+    list.close();
+}
+void CollageStore(map<int , colleges>& college)
+{
+    ifstream collegeList("collegeList.txt");
+    string name;
+    int ColNum , CutOff ,NumberOfBranches;
+    while(getline(collegeList , name))
+    {
+        getline(collegeList , name);
+        collegeList >> ColNum;
+        collegeList.ignore(numeric_limits<streamsize>::max(), '\n');
+        collegeList >> CutOff;
+        collegeList.ignore(numeric_limits<streamsize>::max(), '\n');
+        collegeList >> NumberOfBranches;
+        colleges newCollege(CutOff , ColNum , NumberOfBranches , name);
+        college[ColNum] = newCollege;
+    }
+
+}
+void allotment()
+{
+    
 }
 int main()
 {
     map<int , student> studentsData;
     map<string , int> relatorCol;
     map<string , int> relatorBranch;
-    colleges vjti(0,  1 , 4);
-    colleges DJS(0 , 2 , 5);
-    vjti.Branches = {"computer Engineering" , "ENTC" , "Mechanical" , "AI & DS"};
-    DJS.Branches = {"CE" , "ENTC" , "AI & DS" , "Mechanical" , "AI & ML"};
     return 0;
 }
