@@ -82,6 +82,13 @@ void CollageStore(map<int , colleges>& college)
     }
     collegeList.close(); 
 }
+void StorePreference(map<int , student>& student)
+{
+    vector<int> Preference;
+    for(int i = 0 ; i < student.size() ; i++)
+    {
+    }
+}
 void allotment()
 {
 
