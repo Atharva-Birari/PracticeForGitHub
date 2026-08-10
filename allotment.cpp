@@ -4,6 +4,7 @@
 #include<map>
 #include<unordered_map>
 #include<unordered_set>
+#include<set>
 using namespace std;
 class colleges
 {
@@ -27,10 +28,21 @@ class student
         this->Percentile = Percentile;
     }
 };
+int convertName(string& name , map<string , int>& relator)
+{
+    int ColNum = relator[name];
+    return ColNum;
+}
+int convertBranch(string& name , map<string , int>& relatorBranch)
+{
+    int BranchNum = relatorBranch[name];
+    return BranchNum;
+}
 int main()
 {
-    unordered_set<student> Students;
-    unordered_map<int, int> college;
+    vector<student> Students;
+    map<string , int> relatorCol;
+    map<string , int> relatorBranch;
     colleges vjti(0,  1 , 4);
     colleges DJS(0 , 2 , 5);
     vjti.Branches = {"computer Engineering" , "ENTC" , "Mechanical" , "AI & DS"};
