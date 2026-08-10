@@ -158,6 +158,17 @@ bool Palindrom(int n)
     }
     return false;
 }
+bool isPrime(int n)
+{
+    for(int i = 2 ; i < n ; i++)
+    {
+        if(n % i == 0)
+        {
+            return false;
+        }
+    }
+    return true;
+}
 int main()
 {//2) Same approach 
     //All the best : Maje karenge kal
