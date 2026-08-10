@@ -5,6 +5,7 @@
 #include<unordered_map>
 #include<unordered_set>
 #include<set>
+#include<fstream>
 using namespace std;
 class colleges
 {
@@ -23,9 +24,11 @@ class student
 {
     public:
     float Percentile;
-    student(float Percentile)
+    string name;
+    student(float Percentile , string name)
     {
         this->Percentile = Percentile;
+        this->name = name;
     }
 };
 int convertName(string& name , map<string , int>& relator)
@@ -38,9 +41,19 @@ int convertBranch(string& name , map<string , int>& relatorBranch)
     int BranchNum = relatorBranch[name];
     return BranchNum;
 }
+void storeFromFile(map<int, student>& studentsData)
+{
+    ifstream list("list.txt");
+    string name;
+    getline(list , name);
+    int Marks;
+    list >> Marks;
+    student newStudent(Marks , name);
+    studentsData[Marks] = newStudent;
+}
 int main()
 {
-    vector<student> Students;
+    map<int , student> studentsData;
     map<string , int> relatorCol;
     map<string , int> relatorBranch;
     colleges vjti(0,  1 , 4);
