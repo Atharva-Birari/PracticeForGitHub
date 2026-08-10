@@ -149,6 +149,15 @@ int reverseNum (int n)
     }
     return revNum;
 }
+bool Palindrom(int n)
+{
+    int revNum = reverseNum(n);
+    if(n == revNum)
+    {
+        return true;
+    }
+    return false;
+}
 int main()
 {//2) Same approach 
     //All the best : Maje karenge kal
@@ -171,7 +180,7 @@ int main()
     cin>>n;
     // Table(n);
 
-    cout<<reverseNum(n);
+    cout<<Palindrom(n);
     return 0;
 
 }
