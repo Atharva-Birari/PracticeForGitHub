@@ -116,21 +116,35 @@ int LinearSearch(vector<int> nums , int target)
     }
     return -1;
 }
+void Table(int n)
+{
+    for(int i = 0 ; i <= 10 ; i++)
+    {
+        cout<< n << "x "<<i<<" = "<<i * n;
+        cout<<endl;
+    }
+}
 int main()
 {//2) Same approach 
     //All the best : Maje karenge kal
-    int arr[] = {1 ,2 ,3 , 4, 5, 6, 7, 8 ,9};
-    vector<int> nums = {1 ,2 ,3 ,4 ,5 ,6};
-    int target;
-    cout<<"enter the element that you want to find : ";
-    cin>>target;
-    if(LinearSearch(nums , target) == -1)
-    {
-        cout<<"the number dosen't exist in an array !!!";
-    }
-    else 
-    {
-        cout<<LinearSearch(nums , target);
-    }
+    // int arr[] = {1 ,2 ,3 , 4, 5, 6, 7, 8 ,9};
+    // vector<int> nums = {1 ,2 ,3 ,4 ,5 ,6};
+    // int target;
+    // cout<<"enter the element that you want to find : ";
+    // cin>>target;
+    // if(LinearSearch(nums , target) == -1)
+    // {
+    //     cout<<"the number dosen't exist in an array !!!";
+    // }
+    // else 
+    // {
+    //     cout<<LinearSearch(nums , target);
+    // }
+
+    cout<<"enter the number : ";
+    int n;
+    cin>>n;
+    Table(n);
     return 0;
+
 }

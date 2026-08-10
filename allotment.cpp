@@ -23,6 +23,11 @@ class colleges
         this -> name = name;
     }
 };
+class Branch : public colleges
+{
+    public:
+    string BranchName;
+};
 class student
 {
     public:
@@ -75,11 +80,11 @@ void CollageStore(map<int , colleges>& college)
         colleges newCollege(CutOff , ColNum , NumberOfBranches , name);
         college[ColNum] = newCollege;
     }
-
+    collegeList.close(); 
 }
 void allotment()
 {
-    
+
 }
 int main()
 {
